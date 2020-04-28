@@ -1,10 +1,4 @@
----
-title: Roadmap
-permalink: /roadmap/
-layout: docs
-category: Project
-weight: 10
----
+# Roadmap
 
 gVisor [GitHub Issues][issues] serve as the source-of-truth for most work in
 flight. Specific performance and compatibility issues are generally tracked
@@ -43,7 +37,7 @@ Most gVisor work is focused on four areas.
 Releases are available on [GitHub][releases].
 
 As a convenience, binary packages are also published. Instructions for their use
-are available via the [Installation instructions](/docs/user_guide/install/).
+are available via the [Installation instructions](./user_guide/install.md).
 
 [issues]: https://github.com/google/gvisor/issues
 [milestones]: https://github.com/google/gvisor/milestones
