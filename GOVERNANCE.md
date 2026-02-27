@@ -96,15 +96,21 @@ scale of known project use and exposure.
 Once a fix is widely available or the embargo period ends, the maintainers will
 make technical details about the vulnerability and associated fixes available.
 
+Please follow the [security issue reporting rules](SECURITY.md) when reporting
+security issues.
+
 ## Mailing lists
 
 There are four key mailing lists that span projects.
 
-* [gvisor-users](mailto:gvisor-users@googlegroups.com): general purpose user list.
-* [gvisor-dev](mailto:gvisor-dev@googlegroups.com): general purpose development list.
-* [gvisor-security](mailto:gvisor-security@googlegroups.com): private security list.
-  Access to this list is restricted to maintainers of the core gVisor project,
-  subject to the security disclosure policy described above.
-* [gvisor-syzkaller](mailto:gvisor-syzkaller@googlegroups.com): private syzkaller bug
-  tracking list. Access to this list is not limited to maintainers, but will
-  be granted to those who can credibly contribute to fixes.
+*   [gvisor-users](mailto:gvisor-users@googlegroups.com): general purpose user
+    list.
+*   [gvisor-dev](mailto:gvisor-dev@googlegroups.com): general purpose
+    development list.
+*   [gvisor-security](mailto:gvisor-security@googlegroups.com): private security
+    list. Access to this list is restricted to maintainers of the core gVisor
+    project, subject to the security disclosure policy described above.
+*   [gvisor-syzkaller](mailto:gvisor-syzkaller@googlegroups.com): private
+    syzkaller bug tracking list. Access to this list is not limited to
+    maintainers, but will be granted to those who can credibly contribute to
+    fixes.
