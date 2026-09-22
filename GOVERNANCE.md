@@ -47,8 +47,8 @@ The gVisor project and its leadership embrace the following values:
     which can only be accomplished in a welcoming and respectful environment.
 
 *   **Participation**: Responsibilities within the project are earned through
-    participation, and the path from contributor to maintainer is documented
-    and open to anyone who meets it.
+    participation, and the path from contributor to maintainer is documented and
+    open to anyone who meets it.
 
 ## Contributors
 
@@ -72,9 +72,11 @@ project and build trust in the community.
 gVisor maintainers have approval authority on the
 [project GitHub repository](https://github.com/google/gvisor). They review and
 approve changes, and can assign issues and add additional reviewers. The current
-maintainers are listed in [MAINTAINERS.md](MAINTAINERS.md), which is generated
-from [`governance/maintainers.yaml`](governance/maintainers.yaml). Maintainers
-collectively manage the project's resources and contributors.
+maintainers are listed in
+[MAINTAINERS.md](https://github.com/google/gvisor/tree/master/MAINTAINERS.md),
+which is generated from
+[`governance/maintainers.yaml`](https://github.com/google/gvisor/tree/master/governance/maintainers.yaml).
+Maintainers collectively manage the project's resources and contributors.
 
 Any maintainer may approve a change, regardless of their affiliation, and no
 change merges without a maintainer's approval.
@@ -106,7 +108,7 @@ To become a maintainer you need to demonstrate the following:
 *   ability to collaborate with the team,
 *   understanding of how the team works (policies, processes for testing and
     code review, etc),
-*   understanding of the project's code base and coding and documentation style.
+*   understanding of the project's codebase and coding and documentation style.
 
 A new maintainer must be proposed by an existing maintainer by sending a message
 to the [gvisor-dev](mailto:gvisor-dev@googlegroups.com) mailing list. The
@@ -123,9 +125,9 @@ group. Where two candidates are comparably qualified, maintainers should prefer
 the candidate whose employer is less represented in the current roster.
 
 Maintainers who are selected will be added to
-[`governance/maintainers.yaml`](governance/maintainers.yaml), granted the
-necessary GitHub rights, and offered access to the project's private maintainer
-channels.
+[`governance/maintainers.yaml`](https://github.com/google/gvisor/tree/master/governance/maintainers.yaml),
+granted the necessary GitHub rights, and offered access to the project's private
+maintainer channels.
 
 ### Removing a maintainer
 
@@ -152,7 +154,7 @@ A maintainer who steps back from active participation is converted to
 Emeritus maintainers are recognized for their past contributions and may still
 be consulted on project matters, but do not have voting rights or merge access.
 Emeritus maintainers are listed in a separate section of
-[MAINTAINERS.md](MAINTAINERS.md).
+[MAINTAINERS.md](https://github.com/google/gvisor/tree/master/MAINTAINERS.md).
 
 An emeritus maintainer may be reinstated to active maintainer status by a simple
 majority vote of existing maintainers, subject to
@@ -201,6 +203,10 @@ The project maintains the following channels:
     project, subject to the [security disclosure](#security-disclosure) policy
     below. It is private so that vulnerabilities can be fixed before they are
     disclosed publicly.
+*   [GitHub security advisories](https://github.com/google/gvisor/security/advisories):
+    **private** vulnerability reporting via GitHub. Reports are visible only to
+    the reporter and the Security Response Team until disclosed, subject to the
+    [security disclosure](#security-disclosure) policy below.
 *   [gvisor-syzkaller](mailto:gvisor-syzkaller@googlegroups.com): **private**
     syzkaller bug tracking list. It is private because automated fuzzing reports
     may contain undisclosed vulnerabilities. Access is not limited to
@@ -233,8 +239,9 @@ disclosure process described below.
 ### Security disclosure
 
 Security issues reach the team either through external reports to the security
-list or through internal project audits. Access to the list and to audit results
-is limited to the Security Response Team.
+list or GitHub security advisories, or through internal project audits. Access
+to the list, to non-public advisories, and to audit results is limited to the
+Security Response Team.
 
 Once the team becomes aware of a potential security issue, they will assess the
 scope and potential impact. If reported externally, they will determine a
@@ -289,17 +296,19 @@ than individual votes for these decision types.
 
 **Resolving an impasse.** If the organizations split evenly, the individual
 maintainers are counted instead, and the side with more maintainers behind it
-wins. If both sides have the same number of maintainers, the proposal fails.
-For this reason, maintainers record how each of them voted, not only how their
+wins. If both sides have the same number of maintainers, the proposal fails. For
+this reason, maintainers record how each of them voted, not only how their
 organization voted.
 
 **Determining organization.** A maintainer's organization is their current
 employer as recorded in
-[`governance/maintainers.yaml`](governance/maintainers.yaml) and rendered in
-[MAINTAINERS.md](MAINTAINERS.md). Independent contractors and self-employed
-contributors are each treated as their own organization. Companies that own one
-another are treated as a single organization. If a maintainer's affiliation is
-unclear, the Maintainer Council will determine it.
+[`governance/maintainers.yaml`](https://github.com/google/gvisor/tree/master/governance/maintainers.yaml)
+and rendered in
+[MAINTAINERS.md](https://github.com/google/gvisor/tree/master/MAINTAINERS.md).
+Independent contractors and self-employed contributors are each treated as their
+own organization. Companies that own one another are treated as a single
+organization. If a maintainer's affiliation is unclear, the Maintainer Council
+will determine it.
 
 **Scope.** Org-balanced voting applies only to the governance decisions listed
 above. Day-to-day technical decisions — pull request review, merge, and release
