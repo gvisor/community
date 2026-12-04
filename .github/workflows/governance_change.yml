@@ -1,0 +1,47 @@
+# Sets the "governance/comment-period" status on pull requests and comments
+# on pull requests that change governance documents with the vote they need.
+# governance_change.js has the rules.
+name: Governance change
+
+"on":
+  # Setting a status on a pull request from a fork needs a write token. The job
+  # checks out the base branch and runs its script. It reads only the metadata
+  # and the file list of the pull request, and never checks out or runs its
+  # content.
+  pull_request_target:  # zizmor: ignore[dangerous-triggers]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  # The comment period ends without an event. The schedule sets the status of
+  # the pull requests whose comment period ended.
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || 'all' }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  comment-period:
+    if: github.repository == 'gvisor/community'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read       # check out the base branch
+      statuses: write      # set the status
+      pull-requests: write # comment on the pull request
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+        sparse-checkout: .github/workflows
+
+    - name: Set the comment period statuses
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      with:
+        retries: 3
+        script: |-
+            const governanceChange =
+                require('./.github/workflows/governance_change.js');
+            await governanceChange({github, context, core});

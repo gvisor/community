@@ -1,0 +1,74 @@
+# Opens the issue for the reviews that the governance charter requires once a
+# year: of the charter itself, and of the members of the Security Response
+# Team. It also lists the yearly checks of the maintainer roster and the
+# roadmap.
+#
+# The issue of a year is opened on January 15, or at the first push to main
+# after it. Only an issue that this workflow opened counts, so an issue with
+# the same title from another account does not stop it. The links to the
+# charter point to gvisor/gvisor until it moves to this repository; change
+# them then. GitHub disables the schedule of a public repository after 60 days
+# without activity; the push trigger makes sure that the issue is opened
+# anyway.
+name: Annual review
+
+"on":
+  schedule:
+    - cron: '23 9 15 1 *'
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Runs do not overlap, so two runs cannot both open the issue of a year.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  open-issue:
+    if: github.repository == 'gvisor/community'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write # open the issue
+    steps:
+    - name: Open the review issue
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+      run: |
+        if (( 10#$(date -u +%m%d) < 115 )); then
+          echo "The review of this year starts on January 15."
+          exit 0
+        fi
+        year="$(date -u +%Y)"
+        title="Annual governance review ${year}"
+        # Each year gets one issue. The issue list, unlike issue search, shows
+        # an issue as soon as it is created.
+        existing="$(gh issue list --state all --limit 1000 --json title,author \
+          --jq ".[] | select(.title == \"${title}\" and .author.login == \"app/github-actions\") | .title")"
+        if [[ -n "${existing}" ]]; then
+          echo "The issue \"${title}\" exists."
+          exit 0
+        fi
+        gh issue create --title "${title}" --body-file - <<'EOF'
+        The governance charter requires the first two reviews at least once a
+        year; the others are yearly checks. Record the result of each one on
+        this issue.
+
+        - [ ] Review the
+              [governance charter](https://github.com/gvisor/gvisor/blob/master/GOVERNANCE.md),
+              and propose changes if the project has outgrown it. See
+              [When to evolve this governance](https://github.com/gvisor/gvisor/blob/master/GOVERNANCE.md#when-to-evolve-this-governance).
+        - [ ] Review which maintainers are on the Security Response Team.
+        - [ ] Check the
+              [maintainer roster](https://github.com/gvisor/gvisor/blob/master/governance/maintainers.yaml):
+              maintainers who were inactive for 12 months become emeritus.
+              Check that the `maintainers` team matches the active
+              maintainers, and update
+              [`.project/maintainers.yaml`](https://github.com/gvisor/.project/blob/main/maintainers.yaml).
+        - [ ] Check that the roadmap (`ROADMAP.md`) is current.
+        EOF
