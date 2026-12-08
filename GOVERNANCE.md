@@ -69,8 +69,8 @@ The gVisor project and its leadership embrace the following values:
 
 Anyone can be a *contributor* to gVisor, provided they meet the contribution
 sign-off requirements and follow the rest of the
-[contribution guidelines](CONTRIBUTING.md). Contributions are reviewed by a
-maintainer, and must pass all applicable tests.
+[contribution guidelines](https://github.com/gvisor/gvisor/tree/master/CONTRIBUTING.md).
+Contributions are reviewed by a maintainer, and must pass all applicable tests.
 
 Reviews check for code quality and style, including documentation, and enforce
 other policies. Contributions may be rejected for reasons unrelated to the code
@@ -267,8 +267,9 @@ expertise. The maintainers will review who is assigned to this at least once a
 year.
 
 The Security Response Team is responsible for handling all reports of security
-holes and breaches according to the [security policy](SECURITY.md), and for the
-disclosure process described below.
+holes and breaches according to the
+[security policy](https://github.com/gvisor/gvisor/tree/master/SECURITY.md),
+and for the disclosure process described below.
 
 ### Security disclosure
 
@@ -291,8 +292,9 @@ use and exposure.
 Once a fix is widely available or the embargo period ends, the team will make
 technical details about the vulnerability and associated fixes available.
 
-Please follow the [security issue reporting rules](SECURITY.md) when reporting
-security issues.
+Please follow the
+[security issue reporting rules](https://github.com/gvisor/gvisor/tree/master/SECURITY.md)
+when reporting security issues.
 
 ## Voting
 

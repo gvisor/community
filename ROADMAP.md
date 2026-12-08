@@ -38,7 +38,8 @@ Most gVisor work is focused on four areas.
 Releases are available on [GitHub][releases].
 
 As a convenience, binary packages are also published. Instructions for their use
-are available via the [Installation instructions](./user_guide/install.md).
+are available via the
+[Installation instructions](https://gvisor.dev/docs/user_guide/install/).
 
 [issues]: https://github.com/gvisor/gvisor/issues
 [milestones]: https://github.com/gvisor/gvisor/milestones

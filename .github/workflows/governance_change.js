@@ -44,9 +44,8 @@ const MARKER = '<!-- governance-change -->';
 // comment.
 const PERIOD_START = /<!-- comment-period-start:(\S+?)=(\S+) -->/g;
 
-// The governance charter. It is in gvisor/gvisor until it moves to this
-// repository; change this URL, and the URLs in annual_review.yml, then.
-const CHARTER_URL = 'https://github.com/gvisor/gvisor/blob/master/GOVERNANCE.md';
+// The governance charter.
+const CHARTER_URL = 'https://github.com/gvisor/community/blob/main/GOVERNANCE.md';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 

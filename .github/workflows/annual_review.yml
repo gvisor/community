@@ -5,11 +5,9 @@
 #
 # The issue of a year is opened on January 15, or at the first push to main
 # after it. Only an issue that this workflow opened counts, so an issue with
-# the same title from another account does not stop it. The links to the
-# charter point to gvisor/gvisor until it moves to this repository; change
-# them then. GitHub disables the schedule of a public repository after 60 days
-# without activity; the push trigger makes sure that the issue is opened
-# anyway.
+# the same title from another account does not stop it. GitHub disables the
+# schedule of a public repository after 60 days without activity; the push
+# trigger makes sure that the issue is opened anyway.
 name: Annual review
 
 "on":
@@ -60,9 +58,9 @@ jobs:
         this issue.
 
         - [ ] Review the
-              [governance charter](https://github.com/gvisor/gvisor/blob/master/GOVERNANCE.md),
+              [governance charter](https://github.com/gvisor/community/blob/main/GOVERNANCE.md),
               and propose changes if the project has outgrown it. See
-              [When to evolve this governance](https://github.com/gvisor/gvisor/blob/master/GOVERNANCE.md#when-to-evolve-this-governance).
+              [When to evolve this governance](https://github.com/gvisor/community/blob/main/GOVERNANCE.md#when-to-evolve-this-governance).
         - [ ] Review which maintainers are on the Security Response Team.
         - [ ] Check the
               [maintainer roster](https://github.com/gvisor/gvisor/blob/master/governance/maintainers.yaml):
